@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Flappy Block</title>
+
+  <style>
+    body {
+      background: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    canvas {
+      border: 2px solid white;
+      background: #111;
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="game" width="400" height="500"></canvas>
+
+  <script>
+    const canvas = document.getElementById("game");
+    const ctx = canvas.getContext("2d");
+
+    let x = 80, y = 250;
+    let grav = 0.4, vel = 0;
+    let pipes = [];
+    let frame = 0;
+    let score = 0;
+
+    function pipe() {
+      let top = Math.random() * 200 + 20;
+      pipes.push({ x: 400, top });
+    }
+
+    function draw() {
+      ctx.clearRect(0,0,400,500);
+
+      vel += grav;
+      y += vel;
+
+      ctx.fillStyle = "cyan";
+      ctx.fillRect(x, y, 20, 20);
+
+      pipes.forEach(p => {
+        p.x -= 2;
+
+        ctx.fillStyle = "purple";
+        ctx.fillRect(p.x, 0, 40, p.top);
+        ctx.fillRect(p.x, p.top + 120, 40, 500);
+
+        if (
+          x < p.x + 40 && x + 20 > p.x &&
+          (y < p.top || y + 20 > p.top + 120)
+        ) location.reload();
+
+        if (p.x + 40 < x && !p.passou) {
+          score++;
+          p.passou = true;
+        }
+      });
+
+      ctx.fillStyle = "white";
+      ctx.font = "20px Arial";
+      ctx.fillText("Score: " + score, 10, 30);
+
+      if (y > 480) location.reload();
+
+      if (frame % 120 === 0) pipe();
+
+      frame++;
+      requestAnimationFrame(draw);
+    }
+
+    canvas.onclick = () => vel = -6;
+
+    draw();
+  </script>
+</body>
+</html>

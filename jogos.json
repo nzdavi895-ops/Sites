@@ -1,0 +1,26 @@
+[
+  {
+    "nome": "Corrida Espacial",
+    "desc": "Desvie dos asteroides!",
+    "img": "https://via.placeholder.com/350x200",
+    "link": "jogo-flappy.html"
+  },
+  {
+    "nome": "Flappy Block",
+    "desc": "Versão criada por Enzo!",
+    "img": "https://via.placeholder.com/350x200",
+    "link": "jogo-flappy.html"
+  },
+  {
+    "nome": "Puzzle Stars",
+    "desc": "Monte padrões antes do tempo.",
+    "img": "https://via.placeholder.com/350x200",
+    "link": "#"
+  },
+  {
+    "nome": "Memory Galaxy",
+    "desc": "Jogo da memória espacial.",
+    "img": "https://via.placeholder.com/350x200",
+    "link": "#"
+  }
+]
